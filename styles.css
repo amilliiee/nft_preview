@@ -189,8 +189,9 @@ body {
   color: var(--white);
 
   a {
-    color: hsl(228, 45%, 44%);
+    color: var(--blue-500);
     transition: color 150ms ease;
+    text-decoration: none;
 
     &:hover {
       cursor: pointer;
