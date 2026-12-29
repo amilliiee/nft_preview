@@ -65,13 +65,52 @@ body {
   gap: var(--spacing-300);
   border-radius: 15px;
 
-  #card-img {
-    width: 302px;
+  .details {
+    a {
+      color: var(--white);
+      text-decoration: none;
+      transition: color 150ms ease;
+
+      &:hover {
+        cursor: pointer;
+        color: var(--cyan-400);
+      }
+    }
+  }
+
+  .card-img {
+    position: relative;
     border-radius: 8px;
+    overflow: hidden;
+
+    img {
+      width: 302px;
+      display: block;
+    }
+
+    .card-img-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgb(0 255 248 / 0.5);   /* --cyan-400 at 50% */
+      opacity: 0;
+      transition: opacity 150ms ease;
+
+      img {
+        width: 44px;
+      }
+    }
+
+    &:hover .card-img-overlay {
+      opacity: 1;
+      cursor: pointer;
+    }
   }
 
   #nft-name {
-    color: var(--white);
+    display: inline-block;
     margin-bottom: var(--spacing-200);
   }
 
@@ -121,11 +160,19 @@ body {
     gap: var(--spacing-200);
 
     p {
-      color: var(--white);
+      color: var(--blue-500);
+      text-decoration: none;
     }
 
-    span {
-      color: var(--blue-500);
+    a {
+      color: var(--white);
+      display: inline-block;
+      transition: color 150ms ease;
+
+      &:hover {
+        cursor: pointer;
+        color: var(--cyan-400);
+      }
     }
   }
 
@@ -137,7 +184,17 @@ body {
 }
 
 .attribution {
-  font-size: 0.6875rem; text-align: center;
+  font-size: 0.6875rem;
+  text-align: center;
+  color: var(--white);
 
-  a { color: hsl(228, 45%, 44%); }
+  a {
+    color: hsl(228, 45%, 44%);
+    transition: color 150ms ease;
+
+    &:hover {
+      cursor: pointer;
+      color: var(--cyan-400);
+    }
+  }
 }
